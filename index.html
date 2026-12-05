@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HI-TECH-ACADEMY | Grade 9 Exams</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --blue-900:#062a5e;
+    --blue-800:#0a3d80;
+    --blue-700:#0b4ea2;
+    --blue-600:#1565d8;
+    --blue-500:#2f7ef0;
+    --blue-100:#dbe9ff;
+    --blue-50:#f2f7ff;
+    --white:#ffffff;
+    --gray:#5b6b82;
+    --line:#dfe8f5;
+    --green:#0f9d58;
+    --red:#d93025;
+    --radius:16px;
+    --shadow:0 6px 24px rgba(10,61,128,.09);
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+    background:var(--blue-50);
+    color:#132b4d;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+  .hidden{display:none !important}
+
+  /* ---------- HEADER ---------- */
+  .site-header{
+    background:linear-gradient(135deg,var(--blue-900),var(--blue-700) 55%,var(--blue-600));
+    color:#fff;
+    padding:18px 0;
+    box-shadow:0 4px 18px rgba(6,42,94,.25);
+    position:sticky;top:0;z-index:50;
+  }
+  .header-inner{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .logo{
+    width:48px;height:48px;border-radius:14px;
+    background:#fff;color:var(--blue-700);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:17px;letter-spacing:.5px;
+    box-shadow:0 4px 12px rgba(0,0,0,.18);
+    flex:none;
+  }
+  .brand h1{font-size:20px;letter-spacing:1.2px;line-height:1.2;font-weight:800}
+  .brand .tag{font-size:12.5px;opacity:.85;margin-top:2px}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:linear-gradient(180deg,#ffffff,var(--blue-50));
+    border-bottom:1px solid var(--line);
+    padding:34px 0 26px;
+    text-align:center;
+  }
+  .hero h2{font-size:26px;color:var(--blue-900);line-height:1.3}
+  .hero p{color:var(--gray);margin-top:8px;font-size:15px;max-width:640px;margin-left:auto;margin-right:auto}
+  .hero-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+  .chip{
+    background:#fff;border:1px solid var(--line);color:var(--blue-700);
+    font-size:12.5px;font-weight:600;padding:6px 14px;border-radius:999px;
+    box-shadow:0 2px 8px rgba(10,61,128,.05);
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section.block{padding:30px 0}
+  .sec-head{display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap}
+  .sec-head h3{font-size:19px;color:var(--blue-900);letter-spacing:.3px}
+  .sec-head .dot{width:9px;height:9px;border-radius:50%;background:var(--blue-600);flex:none}
+  .sec-sub{color:var(--gray);font-size:13.5px;margin-bottom:18px}
+
+  /* ---------- CARDS ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .subject-card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 18px 16px;text-align:left;cursor:pointer;font-family:inherit;
+    box-shadow:var(--shadow);transition:.22s;position:relative;overflow:hidden;
+    display:flex;flex-direction:column;gap:6px;color:inherit;
+  }
+  .subject-card::after{
+    content:"";position:absolute;left:0;top:0;height:4px;width:100%;
+    background:linear-gradient(90deg,var(--blue-600),var(--blue-500));opacity:.9;
+  }
+  .subject-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(10,61,128,.16);border-color:var(--blue-100)}
+  .subject-card:active{transform:translateY(-1px)}
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .icon{
+    width:44px;height:44px;border-radius:12px;background:var(--blue-50);
+    display:flex;align-items:center;justify-content:center;font-size:22px;flex:none;
+    border:1px solid var(--blue-100);
+  }
+  .badge{
+    font-size:10.5px;font-weight:800;letter-spacing:.8px;padding:4px 10px;border-radius:999px;
+  }
+  .badge.free{background:#e6f7ee;color:#0f7a45}
+  .badge.premium{background:var(--blue-100);color:var(--blue-800)}
+  .subject-card h4{font-size:16.5px;color:var(--blue-900);margin-top:6px}
+  .subject-card .qcount{font-size:12.5px;color:var(--gray)}
+  .card-cta{margin-top:8px;font-size:13px;font-weight:700;color:var(--blue-600)}
+  .lockline{font-size:12px;color:var(--blue-700);font-weight:600}
+
+  /* ---------- PAYMENT ---------- */
+  .payment{
+    background:linear-gradient(135deg,var(--blue-800),var(--blue-600));
+    color:#fff;border-radius:20px;padding:26px 22px;box-shadow:0 14px 34px rgba(10,61,128,.28);
+  }
+  .payment h3{font-size:19px;margin-bottom:6px}
+  .payment p{font-size:14px;opacity:.92}
+  .steps{list-style:none;margin:16px 0 20px;display:grid;gap:10px}
+  .steps li{display:flex;gap:10px;font-size:14px;align-items:flex-start}
+  .steps .n{
+    width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.18);
+    display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;flex:none;
+    border:1px solid rgba(255,255,255,.35);
+  }
+  .tg-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    background:#fff;color:var(--blue-800);border:none;border-radius:12px;
+    padding:14px 26px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;
+    text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.18);transition:.2s;width:100%;
+  }
+  .tg-btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.24)}
+
+  /* ---------- EXAM VIEW ---------- */
+  .exam-bar{
+    background:linear-gradient(135deg,var(--blue-900),var(--blue-700));
+    color:#fff;padding:14px 0;position:sticky;top:0;z-index:40;
+    box-shadow:0 4px 16px rgba(6,42,94,.28);
+  }
+  .exam-bar .inner{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .back-btn{
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;
+    border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;
+    font-family:inherit;transition:.2s;
+  }
+  .back-btn:hover{background:rgba(255,255,255,.28)}
+  .exam-bar h3{font-size:16px}
+  .exam-bar .meta{font-size:12px;opacity:.85}
+
+  .exam-head{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-bottom:18px;box-shadow:var(--shadow)}
+  .exam-head h2{color:var(--blue-900);font-size:20px}
+  .exam-head p{color:var(--gray);font-size:13.5px;margin-top:4px}
+
+  .q-card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 18px 16px;margin-bottom:14px;box-shadow:var(--shadow);transition:.2s;
+  }
+  .q-card.ok{border-left:5px solid var(--green)}
+  .q-card.bad{border-left:5px solid var(--red)}
+  .q-num{
+    display:inline-block;background:var(--blue-100);color:var(--blue-800);
+    font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;margin-bottom:8px;
+  }
+  .q-text{font-size:15px;font-weight:600;color:#132b4d;margin-bottom:12px;white-space:pre-wrap}
+  .opts{display:grid;gap:8px}
+  .opt{
+    display:flex;align-items:flex-start;gap:10px;border:1.5px solid var(--line);
+    border-radius:11px;padding:11px 13px;cursor:pointer;transition:.16s;font-size:14.5px;
+    background:#fcfdff;
+  }
+  .opt:hover{border-color:var(--blue-500);background:var(--blue-50)}
+  .opt input{margin-top:3px;accent-color:var(--blue-600);width:16px;height:16px;flex:none;cursor:pointer}
+  .opt.locked{cursor:default}
+  .opt.locked:hover{border-color:var(--line);background:#fcfdff}
+  .opt.is-correct{border-color:var(--green);background:#eaf8f0}
+  .opt.is-correct span{font-weight:700;color:#0f7a45}
+  .opt.is-wrong{border-color:var(--red);background:#fdeceb}
+  .opt.is-wrong span{font-weight:700;color:#b3261e}
+
+  .explain{
+    margin-top:12px;background:var(--blue-50);border:1px dashed var(--blue-100);
+    border-radius:12px;padding:12px 14px;font-size:13.6px;
+  }
+  .exp-line{margin-bottom:7px;color:#20364f}
+  .exp-line:last-child{margin-bottom:0}
+  .exp-line b{color:var(--blue-800)}
+  .exp-warn{color:var(--red);font-weight:700;font-size:13px}
+
+  /* ---------- RESULT ---------- */
+  .result{
+    background:linear-gradient(135deg,var(--blue-900),var(--blue-600));
+    color:#fff;border-radius:20px;padding:26px 22px;text-align:center;margin-bottom:20px;
+    box-shadow:0 14px 34px rgba(10,61,128,.3);
+  }
+  .result .pct{font-size:52px;font-weight:800;line-height:1;letter-spacing:-1px}
+  .result .sub{font-size:14px;opacity:.9;margin-top:6px}
+  .result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+  .rbox{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:12px 6px}
+  .rbox .v{font-size:19px;font-weight:800}
+  .rbox .l{font-size:11.5px;opacity:.88;letter-spacing:.4px;text-transform:uppercase}
+
+  /* ---------- BUTTONS ---------- */
+  .btn{
+    font-family:inherit;font-size:15px;font-weight:800;border:none;border-radius:12px;
+    padding:15px 26px;cursor:pointer;transition:.2s;width:100%;
+  }
+  .btn.primary{background:linear-gradient(135deg,var(--blue-700),var(--blue-500));color:#fff;box-shadow:0 8px 20px rgba(21,101,216,.32)}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(21,101,216,.42)}
+  .btn.big{padding:17px;font-size:16px;margin-top:8px}
+
+  /* ---------- MODAL ---------- */
+  .modal{
+    position:fixed;inset:0;background:rgba(6,42,94,.62);backdrop-filter:blur(3px);
+    display:flex;align-items:center;justify-content:center;padding:18px;z-index:100;
+  }
+  .modal-box{
+    background:#fff;border-radius:20px;padding:28px 22px;width:100%;max-width:400px;
+    position:relative;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35);
+    animation:pop .22s ease-out;
+  }
+  @keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+  .modal-close{
+    position:absolute;top:10px;right:14px;background:none;border:none;font-size:26px;
+    color:var(--gray);cursor:pointer;line-height:1;
+  }
+  .lock-big{font-size:38px;margin-bottom:6px}
+  .modal-box h3{color:var(--blue-900);font-size:18px}
+  .modal-box p{color:var(--gray);font-size:13.5px;margin:6px 0 16px}
+  .modal-box input{
+    width:100%;padding:14px 16px;border:2px solid var(--line);border-radius:12px;
+    font-size:16px;font-family:inherit;text-align:center;letter-spacing:2px;
+    outline:none;transition:.2s;color:var(--blue-900);font-weight:700;
+  }
+  .modal-box input:focus{border-color:var(--blue-500);box-shadow:0 0 0 4px rgba(47,126,240,.15)}
+  .err{color:var(--red);font-size:13px;font-weight:700;min-height:20px;margin:8px 0}
+
+  /* ---------- FOOTER CARD ---------- */
+  .user-card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;text-align:center;box-shadow:var(--shadow);margin:10px 0 34px;
+  }
+  .user-card .avatar{
+    width:56px;height:56px;border-radius:50%;margin:0 auto 10px;
+    background:linear-gradient(135deg,var(--blue-700),var(--blue-500));color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;
+    box-shadow:0 8px 18px rgba(21,101,216,.3);
+  }
+  .user-card h4{font-size:15px;color:var(--blue-900)}
+  .user-card .uname{
+    display:inline-block;margin-top:6px;background:var(--blue-50);border:1px solid var(--blue-100);
+    color:var(--blue-700);font-weight:800;padding:6px 16px;border-radius:999px;font-size:14px;
+  }
+  .user-card p{font-size:12.5px;color:var(--gray);margin-top:10px}
+
+  footer.site-footer{
+    text-align:center;font-size:12.5px;color:var(--gray);padding:18px 0 30px;
+    border-top:1px solid var(--line);background:#fff;
+  }
+
+  @media(max-width:560px){
+    .hero h2{font-size:21px}
+    .brand h1{font-size:17px}
+    .logo{width:42px;height:42px;font-size:15px}
+    .result .pct{font-size:44px}
+    .opt{font-size:14px;padding:10px 12px}
+    .q-text{font-size:14.5px}
+    section.block{padding:22px 0}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="logo">HT</div>
+    <div class="brand">
+      <h1>HI-TECH-ACADEMY</h1>
+      <p class="tag">Bisidimo Secondary School · Grade 9 Exam Portal</p>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HOME ================= -->
+<main id="home">
+
+  <div class="hero">
+    <div class="wrap">
+      <h2>Grade 9 First Semester Exams</h2>
+      <p>Choose a subject card below to open its exam. Free subjects open instantly — premium subjects need an exam code.</p>
+      <div class="hero-chips">
+        <span class="chip">📘 7 Subjects</span>
+        <span class="chip">✅ Instant Score</span>
+        <span class="chip">🌍 English &amp; Afaan Oromoo</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FREE -->
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head"><span class="dot"></span><h3>Free Subjects</h3></div>
+      <p class="sec-sub">Open the exam directly — no code needed.</p>
+      <div class="grid" id="freeGrid"></div>
+    </div>
+  </section>
+
+  <!-- PREMIUM -->
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head"><span class="dot"></span><h3>Premium Subjects</h3></div>
+      <p class="sec-sub">Tap a card and enter the exam code to unlock the exam.</p>
+      <div class="grid" id="premiumGrid"></div>
+    </div>
+  </section>
+
+  <!-- PAYMENT (hidden until a premium card is tapped) -->
+  <section class="block hidden" id="paymentSection">
+    <div class="wrap">
+      <div class="payment">
+        <h3>🔐 Premium Access &amp; Payment</h3>
+        <p>Premium exams are locked. Pay, get your exam code, and unlock any premium subject.</p>
+        <ul class="steps">
+          <li><span class="n">1</span><span>Choose the premium subject you want to write.</span></li>
+          <li><span class="n">2</span><span>Send your payment on Telegram to <b>@KeyR025</b>.</span></li>
+          <li><span class="n">3</span><span>You will receive the exam code for that subject.</span></li>
+          <li><span class="n">4</span><span>Enter the code on the subject card to open the exam.</span></li>
+        </ul>
+        <a class="tg-btn" href="https://t.me/KeyR025" target="_blank" rel="noopener">
+          ✈️ Submit Payment — Telegram @KeyR025
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- USERNAME CARD (only place the username is shown) -->
+  <div class="wrap">
+    <div class="user-card">
+      <div class="avatar">HT</div>
+      <h4>HI-TECH-ACADEMY · Official Contact</h4>
+      <div class="uname">@KeyR025</div>
+      <p>Payments, exam codes and support are handled only through this Telegram username.</p>
+    </div>
+  </div>
+
+</main>
+
+<!-- ================= EXAM VIEW ================= -->
+<section id="examView" class="hidden">
+  <div class="exam-bar">
+    <div class="wrap inner">
+      <button class="back-btn" onclick="goHome()">← Back</button>
+      <div>
+        <h3 id="examBarTitle">Exam</h3>
+        <div class="meta" id="examBarMeta"></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap" style="padding-top:20px">
+    <div id="resultBox" class="hidden"></div>
+    <div id="examBody"></div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  © <span id="yr"></span> HI-TECH-ACADEMY · Bisidimo Secondary School · Grade 9
+</footer>
+
+<!-- ================= CODE MODAL ================= -->
+<div class="modal hidden" id="codeModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div class="lock-big">🔒</div>
+    <h3 id="codeTitle">Premium Exam</h3>
+    <p>Enter the exam code you received after payment.</p>
+    <input id="codeInput" type="tel" inputmode="numeric" autocomplete="off" placeholder="Exam code">
+    <div class="err" id="codeErr"></div>
+    <button class="btn primary" onclick="verifyCode()">Unlock Exam</button>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   HI-TECH-ACADEMY — DATA
+   ========================================================= */
+const DB = [
+
+/* ---------------------- MATHEMATICS (PREMIUM) ---------------------- */
+{
+  id:"math", name:"Mathematics", icon:"➗", premium:true, code:"0799574155",
+  qs:[
+    {q:"A set is a well-defined collection of objects.",o:["True","False"],a:0,
+      en:"A set must be well defined so that for any object we can decide clearly whether it belongs to the set or not.",
+      om:"Tuutiin sirriitti ibsamuu qaba; wanti kamiyyuu tuuta keessa jiraachuu fi dhiisuu ifatti murteessuu dandeenya."},
+    {q:"The empty set is a proper subset of any other set.",o:["True","False"],a:0,
+      en:"The empty set is a subset of every set, and a proper subset of every set except itself.",
+      om:"Tuutiin duwwaan tuuta hunda keessa jira; tuuta ofii isaa malee tuuta kamiyyuu keessatti tuuta gartokkee sirrii ti."},
+    {q:"5 is a factor of 12.",o:["True","False"],a:1,
+      en:"12 ÷ 5 = 2.4 is not a whole number. The factors of 12 are 1, 2, 3, 4, 6 and 12.",
+      om:"12 ÷ 5 = 2.4 lakkoofsa guutuu miti. Ramaddiiwwan 12: 1, 2, 3, 4, 6 fi 12."},
+    {q:"The sum of any rational number and an irrational number is an irrational number.",o:["True","False"],a:0,
+      en:"If r is rational and x is irrational, r + x cannot be rational; otherwise x = (r + x) - r would be rational, which is a contradiction.",
+      om:"Yoo r lakkoofsa qindaa'aa ta'e fi x qindaa'aa hin taane, r + x qindaa'aa ta'uu hin danda'u; yoo ta'e x = (r + x) - r qindaa'aa ta'a, kunis wal faallessaa dha."},
+    {q:"246 is divisible by 4.",o:["True","False"],a:1,
+      en:"A number is divisible by 4 when its last two digits form a number divisible by 4. Here 46 is not divisible by 4.",
+      om:"Lakkoofni tokko 4n qoodama yoo lakkoofsi dijiitiiwwan lamaan dhumaa 4n qoodamu. Asitti 46 4n hin qoodamu."},
+    {q:"The set {x ∈ N : 2 ≤ x < 10} written in roster form is:",o:["{2,3,4,5,6,7,8,9}","{3,4,5,6,7,8,9}","{2,3,4,...,10}","{1,2,3,...,10}"],a:0,
+      en:"x is a natural number from 2 up to but not including 10, so the set is {2,3,4,5,6,7,8,9}.",
+      om:"x lakkoofsa uumamaa 2 irraa hanga 10 dhiisuu (10 hin dabalatu), kanaaf tuutiin {2,3,4,5,6,7,8,9}."},
+    {q:"Which symbol represents the union of two sets?",o:["∪","∩","⊂","'"],a:0,
+      en:"A ∪ B contains all elements that are in A, or in B, or in both.",
+      om:"A ∪ B elementoota A keessa jiran yookaan B keessa jiran yookaan lamaan keessa jiran hunda of keessa qaba."},
+    {q:"Which symbol represents the intersection of two sets?",o:["∩","∪","⊆","∅"],a:0,
+      en:"A ∩ B contains only the elements that are common to both A and B.",
+      om:"A ∩ B elementoota A fi B lamaanuu keessa jiran qofa of keessa qaba."},
+    {q:"Which symbol means 'is a proper subset of'?",o:["⊂","⊆","∈","∪"],a:0,
+      en:"A ⊂ B means every element of A is in B and A is not equal to B.",
+      om:"A ⊂ B jechuun elementiin A hundi B keessa jira, A fi B garuu wal hin qixu."},
+    {q:"Which symbol means 'is a subset of or equal to'?",o:["⊆","⊂","∩","∈"],a:0,
+      en:"A ⊆ B allows A to be equal to B, while ⊂ requires A to be strictly smaller.",
+      om:"A ⊆ B jechuun A fi B wal qixuu ni danda'u; ⊂ garuu A B caalaa xiqqaa ta'uu qaba."},
+    {q:"Which of the following sets is equal to A = {x : x ∈ N and x² < 6}?",o:["{1,2}","{1,2,3}","{0,1,2}","{-1,0,1}"],a:0,
+      en:"For x = 1, 1² = 1 < 6; for x = 2, 4 < 6; for x = 3, 9 > 6. So A = {1,2}.",
+      om:"x = 1 yoo ta'u 1² = 1 < 6; x = 2 yoo ta'u 4 < 6; x = 3 yoo ta'u 9 > 6. Kanaaf A = {1,2}."},
+    {q:"Let A and B be two sets. If A \\ B = ∅, then which one of the following is true?",o:["A ∩ B = A","A ∪ B = A","A \\ B = B \\ A","A ∩ B = ∅"],a:0,
+      en:"A \\ B = ∅ means A has no element outside B, so A ⊆ B. Then every element of A is in B, hence A ∩ B = A.",
+      om:"A \\ B = ∅ jechuun A keessaa elementii B ala jiru hin qabu, kanaaf A ⊆ B. Kanaaf A ∩ B = A."},
+    {q:"Let A = {1,2,3} and B = {1,5,6}. Which one of the following statements is FALSE?",o:["A ⊂ B","A ↔ B (A and B are equivalent sets)","A ≠ B","A ∩ B = {1}"],a:0,
+      en:"2 and 3 are in A but not in B, so A is not a subset of B. Both sets have 3 elements (equivalent), they are not equal, and they share the element 1.",
+      om:"2 fi 3 A keessa jiru garuu B keessa hin jiran, kanaaf A tuuta gartokkee B miti. Lamaanuu elementii 3 qabu (wal qixaa), wal hin qixan, elementii 1 waliin qabu."},
+    {q:"If A = {0,1,2,3} and B = {2,4}, then A - B is:",o:["{0,1,3}","{0,3}","{1,2,3}","{2}"],a:0,
+      en:"A - B contains the elements of A that are not in B. Removing 2 from A leaves {0,1,3}.",
+      om:"A - B elementoota A keessa jiran kanneen B keessa hin jiraanne qaba. 2 A keessaa baasuun {0,1,3} hafa."},
+    {q:"In a class of 50 students, 15 study mathematics only, 10 study both mathematics and physics, and 5 study neither. How many students study physics?",o:["30","25","20","10"],a:0,
+      en:"Students in M ∪ P = 50 - 5 = 45. Mathematics total = 15 + 10 = 25. Physics = 45 - 15 (maths only) = 30, that is 20 physics only + 10 both.",
+      om:"Barattoota M ∪ P = 50 - 5 = 45. Herrega guutuu = 15 + 10 = 25. Fiiziksii = 45 - 15 = 30 (fiiziksii qofa 20 + lamaanuu 10)."},
+    {q:"Which one of the following numbers is divisible by 3?",o:["513","563","37","5468"],a:0,
+      en:"A number is divisible by 3 if the sum of its digits is divisible by 3. 5+1+3 = 9, which is divisible by 3.",
+      om:"Lakkoofni tokko 3n qoodama yoo ida'anni dijiitii isaa 3n qoodamu. 5+1+3 = 9, kun 3n qoodama."},
+    {q:"Which one of the following is a composite number?",o:["8","7","3","13"],a:0,
+      en:"8 has the factors 1, 2, 4 and 8, so it is composite. 3, 7 and 13 have only two factors, so they are prime.",
+      om:"8 ramaddiiwwan 1, 2, 4 fi 8 qaba, kanaaf walitti makamaa dha. 3, 7 fi 13 ramaddii lama qofa qabu, kanaaf kophxii dha."},
+    {q:"Which of the following is an irrational number?",o:["√6","0.25","0.256","2/3"],a:0,
+      en:"√6 cannot be written as a ratio of two integers, so it is irrational. The others are terminating decimals or fractions.",
+      om:"√6 akka safartuu lakkoofsota lamaanii hin barreeffamu, kanaaf qindaa'aa hin taane. Kanneen kaan desimaalii dhaabbataa ykn safartuu dha."},
+    {q:"If the four digit number 13y7 is divisible by 9, then the value of y is:",o:["7","6","3","4"],a:0,
+      en:"1 + 3 + y + 7 = 11 + y must be divisible by 9. The digit that works is y = 7, because 18 is divisible by 9.",
+      om:"1 + 3 + y + 7 = 11 + y 9n qoodamuu qaba. Dijiitiin sirrii y = 7, sababiin isaas 18 9n qoodama."},
+    {q:"If GCF(x, 169) = 13 and LCM(x, 169) = 338, then x is:",o:["26","10","52","396"],a:0,
+      en:"For two numbers, GCF × LCM = product of the numbers. 13 × 338 = x × 169, so x = (13 × 338) ÷ 169 = 26.",
+      om:"Lakkoofsota lamaan, GCF × LCM = baay'isa lamaanii. 13 × 338 = x × 169, kanaaf x = 26."},
+    {q:"The LCM of 26 and 64 is:",o:["832","689","886","909"],a:0,
+      en:"26 = 2 × 13 and 64 = 2⁶, so LCM = 2⁶ × 13 = 832.",
+      om:"26 = 2 × 13 fi 64 = 2⁶, kanaaf LCM = 2⁶ × 13 = 832."},
+    {q:"Which one of the following is a prime number?",o:["2","1","4","6"],a:0,
+      en:"2 has exactly two factors (1 and 2). 1 is neither prime nor composite, and 4 and 6 are composite.",
+      om:"2 ramaddii lama qofa qaba (1 fi 2). 1 kophxii ykn walitti makamaa miti; 4 fi 6 walitti makamaa dha."},
+    {q:"The decimal 0.2 written as a fraction in simplest form is:",o:["1/5","2/5","1/2","1/20"],a:0,
+      en:"0.2 = 2/10, and dividing the numerator and the denominator by 2 gives 1/5.",
+      om:"0.2 = 2/10; lakkoofsa fi faallaa lamaanuu 2n qooduun 1/5 argama."},
+    {q:"The recurring decimal 0.666... written as a fraction is:",o:["2/3","3/5","6/11","1/6"],a:0,
+      en:"Let x = 0.666... Then 10x = 6.666..., so 9x = 6 and x = 2/3.",
+      om:"x = 0.666... haa ta'u. 10x = 6.666..., kanaaf 9x = 6 fi x = 2/3."},
+    {q:"Between which two consecutive integers does √2 lie on the number line?",o:["1 and 2","2 and 3","0 and 1","3 and 4"],a:0,
+      en:"1² = 1 and 2² = 4, and 1 < 2 < 4, so √1 < √2 < √4, that is 1 < √2 < 2.",
+      om:"1² = 1 fi 2² = 4, 1 < 2 < 4, kanaaf √1 < √2 < √4, jechuun 1 < √2 < 2."},
+    {q:"Using the factorization method, GCF(24, 30, 42) =",o:["6","3","12","2"],a:0,
+      en:"24 = 2³×3, 30 = 2×3×5, 42 = 2×3×7. The common factors are 2 and 3, so GCF = 6.",
+      om:"24 = 2³×3, 30 = 2×3×5, 42 = 2×3×7. Ramaddiin waliinii 2 fi 3, kanaaf GCF = 6."},
+    {q:"Using the factorization method, LCM(24, 30, 42) =",o:["840","420","210","1680"],a:0,
+      en:"Take the highest power of every prime: LCM = 2³ × 3 × 5 × 7 = 840.",
+      om:"Humna olaanaa kophxii hunda fudhadhu: LCM = 2³ × 3 × 5 × 7 = 840."},
+    {q:"Let U = {1,2,3,4,5,6,7,8,9,10}, A = {1,2,4} and B = {6,8,9}. Then A' is:",o:["{3,5,6,7,8,9,10}","{1,2,4}","{6,8,9}","{1,2,3,4,5,7,10}"],a:0,
+      en:"A' (the complement of A) contains all the elements of U that are not in A.",
+      om:"A' (guutuu A) elementoota U keessa jiran kanneen A keessa hin jiraanne hunda qaba."},
+    {q:"With U = {1,...,10} and B = {6,8,9}, the set B' is:",o:["{1,2,3,4,5,7,10}","{6,8,9}","{1,2,4}","{1,2,3,4,5,6,7,8,9,10}"],a:0,
+      en:"B' contains every element of U that is not in B.",
+      om:"B' elementoota U keessa jiran kanneen B keessa hin jiraanne hunda qaba."},
+    {q:"With U = {1,...,10}, A = {1,2,4} and B = {6,8,9}, the set A - B is:",o:["{1,2,4}","∅","{6,8,9}","{1,2,4,6,8,9}"],a:0,
+      en:"A and B have no common element, so subtracting B from A changes nothing: A - B = A.",
+      om:"A fi B elementii waliinii hin qaban, kanaaf A - B = A."},
+    {q:"With A = {1,2,4} and B = {6,8,9}, the set A ∩ B is:",o:["∅","{1,2,4}","{6,8,9}","{1,2,4,6,8,9}"],a:0,
+      en:"The two sets have no common elements, so their intersection is the empty set.",
+      om:"Tuutota lamaan elementii waliinii hin qaban, kanaaf walitti dhufeenyi isaanii tuuta duwwaa dha."}
+  ]
+},
+
+/* ---------------------- BIOLOGY (PREMIUM) ---------------------- */
+{
+  id:"bio", name:"Biology", icon:"🧬", premium:true, code:"0799574156",
+  qs:[
+    {q:"Homeostasis is a mechanism of:",o:["Keeping the internal body environment constant","Adjusting the environment relative to the body","Protecting the body from pathogens","Keeping the external environment stable"],a:0,
+      en:"Homeostasis keeps the internal conditions of the body (temperature, pH, water, glucose) within a stable range.",
+      om:"Homeostasis haala keessoo qaamaa (ho'a, pH, bishaan, sukkaara) daangaa dhaabbataa keessatti tursiisa."},
+    {q:"Which one of the following statements correctly describes bacteria? They are:",o:["Multicellular eukaryotic organisms","Single-celled prokaryotic organisms","Multicellular prokaryotic organisms","Single-celled eukaryotic organisms"],a:1,
+      en:"Bacteria are unicellular organisms that lack a true nucleus and membrane-bound organelles, so they are prokaryotes.",
+      om:"Baakteeriyaan orgaanizimii seelii tokkoo kan bu'uura seelii dhugaa fi orgaanellii membrane hin qabne, kanaaf prokaryote dha."},
+    {q:"Which biological tool is correctly matched with its function?",o:["Beaker — to measure mass of a substance","Autoclave — to maintain a specific environment for culturing","Petri dish — to culture microorganisms","Crucible — to hold or pick up small objects"],a:2,
+      en:"Petri dishes are shallow dishes used to culture microorganisms. Beakers measure volume, autoclaves sterilize, and crucibles are used for heating.",
+      om:"Petri dish saanii gabaabaa orgaanizimii xiqqaa horachuuf oolu dha. Beaker qabee safara, autoclave qulqulleessa, crucible ho'isuuf oola."},
+    {q:"Which one of the following statements is correct about the differences between eukaryotic and prokaryotic cells? Prokaryotic cells have:",o:["Membrane-bound organelles, whereas eukaryotic cells do not","No nucleus, whereas eukaryotic cells have a nucleus","Cell walls, whereas eukaryotic cells never have cell walls","Small ribosomes, whereas eukaryotic cells have large ribosomes"],a:3,
+      en:"Prokaryotic cells have 70S (small) ribosomes while eukaryotic cells have 80S (larger) ribosomes. Eukaryotes do have membrane-bound organelles.",
+      om:"Seeliiwwan prokaryote ribosome xiqqaa (70S) qabu; seeliiwwan eukaryote ribosome guddaa (80S) qabu. Eukaryote orgaanellii membrane qaba."},
+    {q:"A mother milks her cow every morning and the milk usually forms curd after 3 days. What is the first step to investigate why this change happens?",o:["Ask a question about why the milk forms curd","Formulate a hypothesis about the reason for milk curdling","Take action to prevent the milk from curdling","Read a scientific article about the reason for curdling"],a:0,
+      en:"The scientific method starts with observation, which leads to asking a clear question; the hypothesis comes after the question.",
+      om:"Mala saayinsii qorannoo irraa eegala; qorannoon gaaffii ifa ta'e gaafachuun itti fufa. Dhugaa yaadni (hypothesis) gaaffii booda dhufa."},
+    {q:"The binomial system of naming developed by Linnaeus uses which two hierarchical groups?",o:["Order and family","Genus and species","Kingdom and species","Kingdom and phylum"],a:1,
+      en:"Binomial nomenclature gives every organism two names: the genus name (capitalized) and the species name (lower case).",
+      om:"Binomial nomenclature orgaanizimii hundaaf maqaa lama kenna: maqaa genus (qubee guddaa) fi maqaa species (qubee xiqqaa)."},
+    {q:"Which group of organisms below are harmful members of the kingdoms Monera, Protista and Fungi respectively?",o:["Trypanosoma, Plasmodium vivax and Hemophilus ducreyi","Candida albicans, Mycobacterium tuberculosis and Trypanosoma","Trypanosoma, Plasmodium falciparum and Penicillium","Hemophilus ducreyi, Trypanosoma and Tinea pedis"],a:3,
+      en:"Hemophilus ducreyi is a bacterium (Monera), Trypanosoma is a protozoan (Protista) and Tinea pedis is a fungus (Fungi).",
+      om:"Hemophilus ducreyi baakteeriyaa (Monera), Trypanosoma pirootozowaa (Protista) fi Tinea pedis fangasii (Fungi) dha."},
+    {q:"The cell wall of a prokaryotic cell is made from:",o:["Peptidoglycan","Cellulose","Protein","Lipid"],a:0,
+      en:"Bacterial cell walls are built from peptidoglycan (murein). Cellulose is found in plant cell walls.",
+      om:"Kelluu seelii baakteeriyaa peptidoglycan (murein) irraa hojjetama. Cellulose kelluu seelii biqiltootaa keessa jira."},
+    {q:"The method of gathering information by using your senses is called:",o:["Observation","Experiment","Prediction","Conclusion"],a:0,
+      en:"Observation uses the five senses (and instruments that extend them) to collect information.",
+      om:"Observation qaama miiraa shanii (fi meeshaalee isaan guddisan) fayyadamuun odeeffannoo walitti qaba."},
+    {q:"Which of the following biological tools is NOT mainly used in the field?",o:["Dropper","Insect net","Fishing net","All of the above"],a:0,
+      en:"A dropper is a laboratory tool used for measuring small amounts of liquid, not a field tool.",
+      om:"Dropper meeshaa laaboraatoorii kan qabee xiqqaa safaruuf olu dha, meeshaa dirree miti."},
+    {q:"Bacteria are usually cultured in:",o:["Petri dishes","Beakers","Test tubes only","Flasks with no cover"],a:0,
+      en:"Petri dishes (agar plates) are the standard containers for culturing microorganisms.",
+      om:"Petri dish (agar plate) meeshaa idilee orgaanizimii xiqqaa horachuuf oolu dha."},
+    {q:"A group of organisms that consists of one or more genera is called:",o:["Class","Genus","Species","Family"],a:3,
+      en:"In the classification hierarchy: species → genus → family → order → class → phylum → kingdom.",
+      om:"Sadarkaa ramaddii keessatti: species → genus → family → order → class → phylum → kingdom."},
+    {q:"Compared with the five-kingdom system, kingdom Protista does NOT include:",o:["Fungi","Amoeba","Algae","Paramecium"],a:0,
+      en:"In the five-kingdom system fungi have their own kingdom, so they are not part of Protista.",
+      om:"Sirna mootummaa shanii keessatti fangasiin mootummaa mataa isaa qaba, kanaaf Protista keessa hin jiru."},
+    {q:"Which one of the following is NOT true about the kingdom Monera? They are:",o:["Unicellular","Multicellular","Prokaryotes","Cells with a cell wall"],a:1,
+      en:"Monera are single-celled prokaryotes; they are never multicellular.",
+      om:"Monera seelii tokkoo kan prokaryote ta'e dha; gonkumaa seelii hedduu hin ta'u."},
+    {q:"All of the following are fungi EXCEPT:",o:["Yeast","Moulds","Plasmodium","Mushroom"],a:2,
+      en:"Plasmodium is a protozoan (kingdom Protista) that causes malaria; it is not a fungus.",
+      om:"Plasmodium pirootozowaa (mootummaa Protista) kan dhukkuba mallaarii fidu dha; fangasii miti."},
+    {q:"One of the following does NOT belong to eukaryotes:",o:["Kingdom Protista","Kingdom Fungi","Kingdom Plantae","Kingdom Monera"],a:3,
+      en:"Kingdom Monera contains prokaryotes; the other three kingdoms are eukaryotic.",
+      om:"Mootummaan Monera prokaryote qaba; mootummaan sadan kaan eukaryote dha."},
+    {q:"Bacteria, Archaea and Eukarya are the three:",o:["Kingdoms","Classes","Domains","Families"],a:2,
+      en:"The three-domain system of classification was proposed by Carl Woese.",
+      om:"Sirni ramaddii domain sadii Carl Woese tiin dhiyaate."},
+    {q:"The energy-releasing organelle of a cell is called:",o:["Cell wall","Ribosome","Nucleus","Mitochondria"],a:3,
+      en:"Mitochondria carry out aerobic respiration and release energy (ATP) for the cell.",
+      om:"Mitochondria hafuura baafannaa aayiroobikii raawwattiitii seelii energii (ATP) kenniti."},
+    {q:"One of the following cells lacks a nucleus and membrane-bound compartments:",o:["Eubacteria","Fungi","Protozoa","Algae"],a:0,
+      en:"Eubacteria are prokaryotes: they have no true nucleus and no membrane-bound organelles.",
+      om:"Eubacteria prokaryote dha: bu'uura seelii dhugaa fi orgaanellii membrane hin qabu."},
+    {q:"Which of the following controls the transport of materials into and out of a cell?",o:["Cell wall","Ribosome","Cell membrane","Mitochondria"],a:2,
+      en:"The cell membrane is selectively permeable and controls what enters and leaves the cell.",
+      om:"Membraaniin seelii wantoota seelii seenanii fi ba'an filannoodhaan to'atti."}
+  ]
+},
+
+/* ---------------------- CHEMISTRY (PREMIUM) ---------------------- */
+{
+  id:"chem", name:"Chemistry", icon:"⚗️", premium:true, code:"0799574157",
+  qs:[
+    {q:"If you round off the number 0.0755591562 g/cm³ to three decimal places, the answer is:",o:["0.076 g/cm³","0.0756 g/cm³","7.560 × 10² g/cm³","0.075 g/cm³"],a:0,
+      en:"Three decimal places means 0.075; the fourth digit is 5, so we round up to 0.076.",
+      om:"Sadarkaa desimaalii sadii jechuun 0.075; dijiitiin afraffaan 5 waan ta'eef olittiin 0.076 ta'a."},
+    {q:"Which one of the following is true about the pair of numbers 7.52 kg and 52.1 kg?",o:["They have the same weight","They have the same decimal places","They have the same number of significant figures","They have the same scientific notation"],a:2,
+      en:"Both 7.52 and 52.1 contain three significant figures.",
+      om:"Lakkoofsi 7.52 fi 52.1 lamaanuu dijiitii sirrii sadii qabu."},
+    {q:"Which statement is true about the relationship between °C and K?",o:["There is no relationship between them","They are related by °C = 5/9(°F − 32)","°C must first be converted to °C then to K","They are related by K = °C + 273"],a:3,
+      en:"The Kelvin scale starts at absolute zero: K = °C + 273 (more precisely 273.15).",
+      om:"Sikeelii Kelvin ziroo absoluutii irraa eegala: K = °C + 273 (sirriitti 273.15)."},
+    {q:"Which one of the following words is NOT related to the density of a solution?",o:["Pressure","Mass of solution","Volume of solution","Density formula"],a:0,
+      en:"Density = mass ÷ volume. It depends on mass and volume, not on pressure in this context.",
+      om:"Density = mass ÷ volume. Mass fi volume irratti hundaa'a, haala kanaan pressure irratti hin hundaa'u."},
+    {q:"Which of the following sets of data shows precise measurements?",o:["7.55, 7.58 and 7.57","7.66, 6.66 and 8.00","7.00, 6.66 and 9.61","9.21, 9.06 and 1.01"],a:0,
+      en:"Precision means the measurements are close to each other. 7.55, 7.58 and 7.57 are very close together.",
+      om:"Precision jechuun safartuun walitti dhihoo ta'uu isaanii ti. 7.55, 7.58 fi 7.57 baay'ee walitti dhihoo dha."},
+    {q:"What is the result of adding 13.5 m and 103 cm (with the correct significant figures)?",o:["116.5 m","23.8 m","14.530 m","14.5 m"],a:3,
+      en:"103 cm = 1.03 m, so 13.5 + 1.03 = 14.53 m. Since 13.5 has one decimal place, the answer is 14.5 m.",
+      om:"103 cm = 1.03 m, kanaaf 13.5 + 1.03 = 14.53 m. 13.5 sadarkaa desimaalii tokko waan qabuuf deebiin 14.5 m ta'a."},
+    {q:"If you round 5.05 cm off to the nearest tenth of a centimeter, the result is:",o:["5.0 cm","5 cm","5.05 cm","5.1 cm"],a:3,
+      en:"The hundredths digit is 5, so the tenths digit is increased by one: 5.1 cm.",
+      om:"Dijiitiin sadarkaa 100ffaa 5 waan ta'eef dijiitiin sadarkaa 10ffaa tokkoon dabala: 5.1 cm."},
+    {q:"Convert 2500 nm to cm and express the answer in correct scientific notation:",o:["2.5 × 10⁻⁴ cm","2.5 × 10⁻⁵ cm","2.5 × 10⁻⁷ cm","2.5 × 10⁻³ cm"],a:0,
+      en:"1 nm = 10⁻⁷ cm, so 2500 nm = 2.5 × 10³ × 10⁻⁷ = 2.5 × 10⁻⁴ cm.",
+      om:"1 nm = 10⁻⁷ cm, kanaaf 2500 nm = 2.5 × 10³ × 10⁻⁷ = 2.5 × 10⁻⁴ cm."},
+    {q:"How many significant figures are there in the result of 5.63 + 273.15?",o:["Three","Five","One","Two"],a:1,
+      en:"5.63 + 273.15 = 278.78. Both numbers have two decimal places, so the result has 5 significant figures.",
+      om:"5.63 + 273.15 = 278.78. Lamaanuu sadarkaa desimaalii lama qabu, kanaaf bu'aadni dijiitii sirrii shan qaba."},
+    {q:"If the measured value of copper is 91.4 mg and its average value is 8.2 mg, the deviation is:",o:["83.2","99.6","98.4","80.6"],a:0,
+      en:"Deviation = |measured value − average value| = 91.4 − 8.2 = 83.2.",
+      om:"Deviation = |gatiin safarame − gatiin giddu-galeessaa| = 91.4 − 8.2 = 83.2."},
+    {q:"Which of the following zeros are NOT significant figures?",o:["Zeros to the left of the first non-zero digit","Zeros between two non-zero digits","Zeros to the right of a decimal point","Zeros in a measured value like 20.5"],a:0,
+      en:"Leading zeros only show the position of the decimal point, so they are not significant.",
+      om:"Ziroowwan durii qofa bakka tuqaa desimaalii agarsiisu, kanaaf sirrii miti."},
+    {q:"The balance readings are 2.4 mg, 4.5 mg and 1.7 mg. What is the mean of these readings?",o:["2.87 mg","8.6 mg","2.11 mg","0.72 mg"],a:0,
+      en:"Mean = (2.4 + 4.5 + 1.7) ÷ 3 = 8.6 ÷ 3 = 2.87 mg.",
+      om:"Giddu-galeessi = (2.4 + 4.5 + 1.7) ÷ 3 = 8.6 ÷ 3 = 2.87 mg."},
+    {q:"For the readings 2.4 mg, 4.5 mg and 1.7 mg, what is the range?",o:["6.2","2.8","3.1","7.5"],a:1,
+      en:"Range = highest value − lowest value = 4.5 − 1.7 = 2.8.",
+      om:"Range = gatiin olaanaa − gatiin gadi aanaa = 4.5 − 1.7 = 2.8."},
+    {q:"How would you describe this set of measurements (2.4, 4.5 and 1.7 mg)?",o:["Precise","Accurate","Both precise and accurate","Neither precise nor accurate"],a:3,
+      en:"The values are far from each other (not precise) and far from the mean (not accurate).",
+      om:"Gatiin kun wal irraa fagoo dha (precise miti) akkasumas giddu-galeessa irraa fagoo dha (accurate miti)."},
+    {q:"What is the result of adding 2.4, 4.5 and 1.7 with the correct significant figures?",o:["2.87","8.60","8.6","6.9"],a:2,
+      en:"2.4 + 4.5 + 1.7 = 8.6. All values have one decimal place, so the answer keeps one decimal place.",
+      om:"2.4 + 4.5 + 1.7 = 8.6. Hundi isaanii sadarkaa desimaalii tokko qabu, kanaaf deebiin sadarkaa tokko qabaata."},
+    {q:"Which one of the following units is used to measure volume?",o:["Gallon","Litre","Cubic metre","All of the above"],a:3,
+      en:"Gallon, litre and cubic metre are all units of volume.",
+      om:"Gallon, litre fi cubic metre hundi safartuu qabee (volume) ti."},
+    {q:"Which of the following is NOT a common prefix used with SI units?",o:["Volt","Tera","Micro","Deca"],a:0,
+      en:"Volt is a derived SI unit of electric potential, not a prefix. Tera, micro and deca are prefixes.",
+      om:"Volt safartuu SI kan elektirikii ti, prefix miti. Tera, micro fi deca prefixoota dha."},
+    {q:"Which one of the following is a non-SI unit?",o:["Cubic metre","Litre","Kilogram","Kelvin"],a:1,
+      en:"The litre is accepted for use with SI but it is not an SI unit; the SI unit of volume is the cubic metre.",
+      om:"Litriin SI waliin fayyadamaaf fudhatama garuu safartuu SI miti; safartuun SI qabee cubic metre dha."},
+    {q:"The way of presenting the skills we acquire from experimental chemistry is:",o:["Perform only authorized experiments in the laboratory","Chewing gum in the laboratory","Reporting injuries to the instructor only later","Playing with laboratory chemicals"],a:0,
+      en:"Good laboratory practice means following instructions, doing only authorized experiments and reporting accidents at once.",
+      om:"Hojmaata laaboraatoorii gaarii jechuun qajeelfama hordofuu, qorannoo hayyamame qofa raawwachuu fi balaa battalumatti gabaasuu dha."},
+    {q:"What is the first step in the scientific method?",o:["Theory","Observation","Conclusion","Hypothesis"],a:1,
+      en:"The scientific method begins with observation, which leads to a question and then a hypothesis.",
+      om:"Malli saayinsii qorannoo irraa eegala; qorannoon gaaffii fi dhugaa yaadatti geessa."}
+  ]
+},
+
+/* ---------------------- PHYSICS (PREMIUM) ---------------------- */
+{
+  id:"phy", name:"Physics", icon:"🧲", premium:true, code:"0799574158",
+  qs:[
+    {q:"All units of fundamental physical quantities are derived from derived physical quantities.",o:["True","False"],a:1,
+      en:"It is the other way round: derived units are obtained from fundamental units (metre, kilogram, second, etc.).",
+      om:"Faallaa isaati: safartuuwwan derived safartuuwwan bu'uuraa (metre, kilogram, sekondii, kkf) irraa argamu."},
+    {q:"The SI unit of time is minutes and hours, but second is a non-SI unit of time.",o:["True","False"],a:1,
+      en:"The SI unit of time is the second. Minutes and hours are accepted but not SI base units.",
+      om:"Safartuun SI yeroo sekondii dha. Daqiiqaa fi sa'aatii fudhatama garuu safartuu bu'uuraa SI miti."},
+    {q:"A vector quantity can be described by its magnitude and direction.",o:["True","False"],a:0,
+      en:"Vectors (displacement, velocity, force) need both magnitude and direction. Scalars need only magnitude.",
+      om:"Vektoorota (displacement, velocity, force) safartuu fi kallattii lamaanuu barbaadu. Skalaaroonni safartuu qofa barbaadu."},
+    {q:"Two days is equal to 24 hours.",o:["True","False"],a:1,
+      en:"One day = 24 hours, so two days = 48 hours.",
+      om:"Guyyaan tokko = sa'aatii 24, kanaaf guyyaan lama = sa'aatii 48."},
+    {q:"Distance is independent of the path that the body followed.",o:["True","False"],a:1,
+      en:"Distance depends on the path taken; displacement is what is independent of the path.",
+      om:"Fageenyi (distance) karaa fudhatame irratti hundaa'a; displacement isa karaa irratti hin hundoofne dha."},
+    {q:"Which one of the following is NOT a branch of physics?",o:["Optics","Mechanics","Thermodynamics","Acoustics","None of the above"],a:4,
+      en:"Optics, mechanics, thermodynamics and acoustics are all branches of physics, so the answer is 'none of the above'.",
+      om:"Optics, mechanics, thermodynamics fi acoustics hundi damee fiiziksii ti; kanaaf deebiin 'none of the above' dha."},
+    {q:"Which branch of physics studies the nature of heat?",o:["Acoustics","Nuclear physics","Optics","Thermodynamics"],a:3,
+      en:"Thermodynamics studies heat, temperature and energy transformations.",
+      om:"Thermodynamics ho'a, ho'ina fi jijjiirama energi qorata."},
+    {q:"Which one of the following is NOT a fundamental physical quantity?",o:["Length","Time","Speed","Mass"],a:2,
+      en:"Speed is derived from length and time. Length, time and mass are fundamental quantities.",
+      om:"Speed fageenya fi yeroo irraa argama. Length, time fi mass safartuuwwan bu'uuraa dha."},
+    {q:"How many minutes are there in 3 hours?",o:["182 minutes","190 minutes","212 minutes","180 minutes"],a:3,
+      en:"1 hour = 60 minutes, so 3 × 60 = 180 minutes.",
+      om:"Sa'aatiin tokko = daqiiqaa 60, kanaaf 3 × 60 = 180 daqiiqaa."},
+    {q:"Which one of the following lists is a set of scalar quantities?",o:["Length, force, time","Length, mass, time","Force, displacement, acceleration","Length, force, mass"],a:1,
+      en:"Scalars have magnitude only: length, mass and time. Force, displacement and acceleration are vectors.",
+      om:"Skalaaroonni safartuu qofa qabu: length, mass fi time. Force, displacement fi acceleration vektoorota dha."},
+    {q:"How far does a student walk in 20 seconds if her speed is 3 m/s?",o:["203 m","150 m","60 m","23 m"],a:2,
+      en:"Distance = speed × time = 3 × 20 = 60 m.",
+      om:"Fageenya = saffisa × yeroo = 3 × 20 = 60 m."},
+    {q:"A car moves between two towns which are 50 m apart. If it takes 10 seconds, what is the speed of the car?",o:["3 m/s","6 m/s","5 m/s","120 m/s"],a:2,
+      en:"Speed = distance ÷ time = 50 ÷ 10 = 5 m/s.",
+      om:"Saffisa = fageenya ÷ yeroo = 50 ÷ 10 = 5 m/s."},
+    {q:"A boy walks with a velocity of 4 m/s east. What is his displacement after 5 seconds?",o:["25 m east","40 m east","20 m east","14 m east"],a:2,
+      en:"Displacement = velocity × time = 4 × 5 = 20 m east.",
+      om:"Displacement = velocity × yeroo = 4 × 5 = 20 m gara bahaatti."},
+    {q:"A car travels a distance of 15 m in 3 seconds. What is the speed of the car?",o:["135 m/s","48 m/s","15 m/s","5 m/s"],a:3,
+      en:"Speed = distance ÷ time = 15 ÷ 3 = 5 m/s.",
+      om:"Saffisa = fageenya ÷ yeroo = 15 ÷ 3 = 5 m/s."},
+    {q:"Which one of the following is a vector quantity?",o:["Energy","Speed","Work","Displacement"],a:3,
+      en:"Displacement has both magnitude and direction, so it is a vector.",
+      om:"Displacement safartuu fi kallattii lamaanuu qaba, kanaaf vektoorii dha."},
+    {q:"How many minutes are there in 4 hours?",o:["240 minutes","200 minutes","180 minutes","300 minutes"],a:0,
+      en:"4 × 60 = 240 minutes.",
+      om:"4 × 60 = 240 daqiiqaa."},
+    {q:"How many quintals are there in 2 tonnes?",o:["20 quintals","2 quintals","200 quintals","10 quintals"],a:0,
+      en:"1 tonne = 10 quintals, so 2 tonnes = 2 × 10 = 20 quintals.",
+      om:"Toonii tokko = kuintaalii 10, kanaaf toonii lama = 2 × 10 = 20 kuintaalii."},
+    {q:"How many metres are there in 80,000 km?",o:["8 × 10⁷ m","8 × 10⁵ m","8 × 10⁴ m","8 × 10⁶ m"],a:0,
+      en:"1 km = 1000 m, so 80,000 × 1000 = 80,000,000 m = 8 × 10⁷ m.",
+      om:"km tokko = m 1000, kanaaf 80,000 × 1000 = 80,000,000 m = 8 × 10⁷ m."},
+    {q:"How many seconds are there in 3 hours?",o:["10,800 s","3,600 s","1,080 s","18,000 s"],a:0,
+      en:"3 hours = 3 × 60 × 60 = 10,800 seconds.",
+      om:"Sa'aatii 3 = 3 × 60 × 60 = 10,800 sekondii."},
+    {q:"The masses of three bodies A, B and C are 2 tonnes, 200 kg and 2000 g respectively. What is the total mass in kg?",o:["2,202 kg","2,200 kg","4,200 kg","2,020 kg"],a:0,
+      en:"2 tonnes = 2000 kg, 200 kg = 200 kg, 2000 g = 2 kg. Total = 2000 + 200 + 2 = 2,202 kg.",
+      om:"Toonii 2 = kg 2000, kg 200 = kg 200, g 2000 = kg 2. Ida'ama = 2000 + 200 + 2 = 2,202 kg."}
+  ]
+},
+
+/* ---------------------- ECONOMICS (FREE) ---------------------- */
+{
+  id:"econ", name:"Economics", icon:"📈", premium:false,
+  qs:[
+    {q:"Economics primarily deals with the problem of having unlimited resources to satisfy limited human wants.",o:["True","False"],a:1,
+      en:"It is the opposite: human wants are unlimited while the resources used to satisfy them are limited (scarce).",
+      om:"Faallaa isaati: fedhiin namaa daangaa hin qabu, garuu qabeenyi isa guutuuf oolu daangaa qaba (hanqina qaba)."},
+    {q:"The inductive method moves from general principles to specific conclusions.",o:["True","False"],a:1,
+      en:"That describes the deductive method. The inductive method moves from specific facts to general conclusions.",
+      om:"Kun mala deductive ibsa. Malli inductive dhugaa adda addaa irraa gara yaada waliigalaatti deema."},
+    {q:"Scarcity is a problem faced only by poor countries, not by wealthy ones.",o:["True","False"],a:1,
+      en:"Scarcity is universal. Even rich countries have limited resources compared with unlimited wants.",
+      om:"Hanqinni qabeenyaa addunyaa hunda irratti mul'ata. Biyyoonni dureeyyiis qabeenya daangaa qabu qabu."},
+    {q:"In a command economy the means of production are primarily owned by private individuals and firms.",o:["True","False"],a:1,
+      en:"In a command economy the state owns and controls the means of production; private ownership is characteristic of a market economy.",
+      om:"Ekonomii ajajamuu keessatti mootummaan qabeenya oomishaa qabaatii to'ata; dhuunfaan qabaachuun amala ekonomii gabaa ti."},
+    {q:"Opportunity cost refers to the monetary price paid for a good or service.",o:["True","False"],a:1,
+      en:"Opportunity cost is the value of the next best alternative forgone, not the money paid.",
+      om:"Gatiin carraa filannoo gatii filannoo lammaffaa gaarii ta'e kan dhiifame dha, maallaqa kaffalame miti."},
+    {q:"Scarcity in economics means:",o:["Limited resources relative to unlimited human wants","The value of the next best alternative forgone","All means of production owned by the state","The study of the economy as a whole"],a:0,
+      en:"Scarcity exists because resources are limited while wants are unlimited.",
+      om:"Hanqinni jira sababni isaas qabeenyi daangaa qaba, fedhiin garuu daangaa hin qabu."},
+    {q:"In which economic system are all means of production owned and controlled by the state?",o:["Market economy","Traditional economy","Command economy","Mixed economy"],a:2,
+      en:"A command (planned) economy is characterised by state ownership of the means of production.",
+      om:"Ekonomiin ajajamuu (karoorfame) qabeenya oomishaa mootummaan qabachuun ibsama."},
+    {q:"Which method moves from general principles to specific conclusions?",o:["Inductive method","Deductive method","Descriptive method","Statistical method"],a:1,
+      en:"Deduction starts from a general rule and derives specific conclusions from it.",
+      om:"Deduction seera waliigalaa irraa eegaltii yaada adda ta'e argamsiisa."},
+    {q:"Opportunity cost is best defined as:",o:["The value of the next best alternative forgone","The money paid for a good","The total cost of production","The price of the most expensive good"],a:0,
+      en:"Opportunity cost measures what you give up when you choose one option over another.",
+      om:"Gatiin carraa filannoo wanta filannoo tokkoof dhiifte safara."},
+    {q:"Macroeconomics is the branch of economics that:",o:["Studies individual household decisions","Studies the economy as a whole","Studies only government budgets","Studies only prices of single goods"],a:1,
+      en:"Macroeconomics studies national income, inflation, unemployment and growth — the economy as a whole.",
+      om:"Macroeconomics galii biyyaa, dhiibbaa gatii, hojii dhabuu fi guddina qorata — ekonomii guutuu."},
+    {q:"The term economics is derived from the ancient Greek word 'oikonomia', which originally means:",o:["Business management","Household management","Government administration","Wealth accumulation"],a:1,
+      en:"'Oikos' means house and 'nomos' means management, so oikonomia means household management.",
+      om:"'Oikos' jechuun mana, 'nomos' jechuun bulchiinsa; kanaaf oikonomia bulchiinsa mana jechuu dha."},
+    {q:"Which statement best describes a characteristic of positive economics?",o:["It recommends policies to improve economic outcomes","It focuses on describing and explaining what is in the economy","It involves making value judgments about economic situations","It argues for specific government interventions"],a:1,
+      en:"Positive economics is objective: it describes and explains 'what is', while normative economics deals with 'what ought to be'.",
+      om:"Ekonomiin poozatiivii calaqqii hin qabu: 'maali jira' ibsa; kan noormatiivii 'maali ta'uu qaba' ilaala."},
+    {q:"Which of the following is NOT one of the three basic economic questions every society must answer?",o:["What to produce?","When to produce?","How to produce?","For whom to produce?"],a:1,
+      en:"The three basic questions are what to produce, how to produce and for whom to produce.",
+      om:"Gaaffiiwwan bu'uuraa sadan: maal oomishuu, akkamitti oomishuu fi eenyuuf oomishuu dha."},
+    {q:"A key feature of a market economy is:",o:["Centralised planning by the government","Decisions driven primarily by supply and demand","Collective ownership of all means of production","A primary goal of achieving relative equality of incomes"],a:1,
+      en:"In a market economy, prices and decisions are guided by the interaction of supply and demand.",
+      om:"Ekonomii gabaa keessatti gatiiwwan fi murteewwan walitti dhufeenya dhiyeessii fi fedhii irratti hundaa'u."},
+    {q:"A mixed economy is characterised by:",o:["Complete absence of government intervention","Exclusive reliance on traditional methods of production","A combination of private and public ownership of resources","All economic decisions being made by a central authority"],a:2,
+      en:"A mixed economy combines private ownership with government ownership and regulation.",
+      om:"Ekonomiin makaa dhuunfaa fi mootummaa walitti maki."},
+    {q:"Which list correctly states the three fundamental economic questions?",o:["What to produce, how to produce, for whom to produce","What to produce, when to produce, where to produce","How much to save, how much to invest, how to tax","Who owns, who works, who consumes"],a:0,
+      en:"Every society must decide what, how and for whom to produce.",
+      om:"Hawaasni kamiyyuu maal, akkamitti fi eenyuuf oomishuu murteessuu qaba."},
+    {q:"Which pair lists two main features of a market (capitalist) economy?",o:["Private ownership of resources and the price mechanism","State ownership of resources and central planning","Custom and tradition guiding decisions","Government ownership of key industries and price controls"],a:0,
+      en:"Private ownership and the price mechanism (supply and demand) are the pillars of capitalism.",
+      om:"Dhuunfaan qabachuu fi mala gatii (dhiyeessii fi fedhii) utubaa kaappitaalizimii ti."},
+    {q:"A traditional economy relies on ______, history and time-honoured beliefs to guide economic decisions.",o:["Custom","Profit","Government plans","Advertising"],a:0,
+      en:"Traditional economies use custom, tradition and inherited beliefs to answer economic questions.",
+      om:"Ekonomiin aadaa gaaffiiwwan ekonomii deebisuuf aadaa, seenaa fi amantii dhaalamu fayyadama."},
+    {q:"Capitalism is also referred to as a ______ economy.",o:["Free market (laissez-faire)","Command","Traditional","Subsistence"],a:0,
+      en:"Capitalism is also called a free market, free enterprise or laissez-faire economy.",
+      om:"Kaappitaalizimiin ekonomii gabaa bilisaa, free enterprise ykn laissez-faire jedhamuunis beekama."},
+    {q:"A command economy is also referred to as a ______ economy.",o:["Planned","Market","Traditional","Mixed"],a:0,
+      en:"In a command economy the state plans production and distribution, so it is called a planned economy.",
+      om:"Ekonomii ajajamuu keessatti mootummaan oomisha fi raabsa karoorfata, kanaaf ekonomii karoorfame jedhama."}
+  ]
+},
+
+/* ---------------------- CITIZENSHIP (FREE) ---------------------- */
+{
+  id:"civ", name:"Citizenship", icon:"⚖️", premium:false,
+  qs:[
+    {q:"Managing life and acting responsibly is very hard without ethics.",o:["True","False"],a:0,
+      en:"Ethics gives us standards of right and wrong, so life without ethics is difficult and disorderly.",
+      om:"Ethics safartuu sirrii fi dogoggoraa nuuf kenna, kanaaf jireenyi ethics malee rakkisaa fi tasgabbii hin qabu."},
+    {q:"Gambling is a non-substance addiction that can affect human behaviour.",o:["True","False"],a:0,
+      en:"Gambling is a behavioural (non-substance) addiction that harms finances, relationships and mental health.",
+      om:"Qumaaraan (gambling) addikshinii amalaa (wantaa hin taane) kan maallaqa, hariiroo fi fayyaa sammuu miidhu dha."},
+    {q:"Every person has a moral responsibility to maintain the environment.",o:["True","False"],a:0,
+      en:"Environmental ethics holds that all people are responsible for protecting and maintaining the environment.",
+      om:"Ethicsii naannoo akkaataa namni hundi naannoo eeguu fi kunuunsuuf itti gaafatamaa ta'uutti jedha."},
+    {q:"Values are the rules by which one makes decisions about right and wrong.",o:["True","False"],a:0,
+      en:"Values are the beliefs and standards that guide our choices and judgments about right and wrong.",
+      om:"Gatiin (values) amantii fi safartuu filannoo fi murtii sirrii fi dogoggoraa nu qajeelchu dha."},
+    {q:"Reckless acts of the individual towards the environment are necessary to make suitable conditions for life.",o:["True","False"],a:1,
+      en:"Reckless acts damage the environment; responsible behaviour is what creates suitable conditions for life.",
+      om:"Gochi of eeggannoo hin qabne naannoo miidha; amalli itti gaafatamummaa qabu haala jireenyaaf mijataa uuma."},
+    {q:"Unlike ethics, ethical behaviour has no role for a democratic system.",o:["True","False"],a:1,
+      en:"Ethical behaviour builds trust and accountability, which are essential for democracy.",
+      om:"Amalli etiikii amanamummaa fi itti gaafatamummaa ijaara; kunis dimokiraasiiaf barbaachisaa dha."},
+    {q:"Nowadays communication speed is the same as in earlier times.",o:["True","False"],a:1,
+      en:"Digital technology has made communication far faster than before; messages now reach the world in seconds.",
+      om:"Teeknoolojiin dijitaalaa quunnamtii durii caalaa baay'ee saffisiise; ergaan sekondii keessatti addunyaa bira ga'a."},
+    {q:"Digital technology can create social connection and also isolation among people.",o:["True","False"],a:0,
+      en:"Social media connects people but excessive use can also isolate them from real-life relationships.",
+      om:"Miidiyaan hawaasummaa namoota walitti fida; garuu itti fayyadama garmalee hariiroo jireenya dhugaa irraa adda baasa."},
+    {q:"Hundred percent controlling accuracy of information through digital media is possible.",o:["True","False"],a:1,
+      en:"Anyone can publish online, so fake news spreads easily; full control of accuracy is not possible.",
+      om:"Namni kamiyyuu online irratti maxxansuu danda'a; kanaaf odeeffannoon sobaa saffisaan faca'a; to'annoon guutuu hin danda'amu."},
+    {q:"Constitutionalism is the system of government that is based on and acts according to its consent, not the constitution.",o:["True","False"],a:1,
+      en:"Constitutionalism means the government is based on and limited by the constitution.",
+      om:"Constitutionalism jechuun mootummaan konstituushinii irratti hundaa'ee isaan daangefamaa hojjechuu dha."},
+    {q:"Which principle means that the law applies to everyone, including those who are in power?",o:["Rule of law","Popular sovereignty","Separation of powers","Limited government"],a:0,
+      en:"The rule of law means no one is above the law; it applies equally to leaders and citizens.",
+      om:"Seerri ol'aanaa jechuun namni seeraa ol ta'e hin jiru; hoggantoota fi lammiileef walqixa hojiirra oola."},
+    {q:"A constitution is best described as:",o:["A fundamental law of the state","A list of political parties","A set of cultural values","A policy of the ruling party"],a:0,
+      en:"A constitution is the supreme/fundamental law of a state from which other laws get their authority.",
+      om:"Konstituushiniin seera ol'aanaa biyyaa ti; seeroonni kaan aanaa isa irraa argatu."},
+    {q:"Commitment refers to:",o:["One's dedication to do something","The right to vote","A written law","Punishment for a crime"],a:0,
+      en:"Commitment is the willingness and dedication to carry out a duty or promise.",
+      om:"Commitment jechuun fedhii fi of kennuu dirqama ykn waadaa raawwachuuf qabaachuu dha."},
+    {q:"Environmental ethics is:",o:["The moral obligation expected from human beings to protect the environment","A law that bans factories","A political party programme","A method of farming"],a:0,
+      en:"Environmental ethics is the moral duty of humans to protect and preserve nature.",
+      om:"Ethicsiin naannoo dirqama amalaa namaa kan naannoo eeguu fi kunuunsu dha."},
+    {q:"An unwritten constitution is:",o:["Unsystematic, indefinite and imprecise","Always written in one document","Impossible in any country","The same as a written constitution"],a:0,
+      en:"An unwritten constitution is found in customs, conventions and court decisions, so it is unsystematic and imprecise.",
+      om:"Konstituushiniin hin barreeffamne aadaa, sirna fi murtee mana murtii keessatti argama, kanaaf sirna hin qabu, ifa miti."},
+    {q:"Ethics can best be described as:",o:["Standards and principles that influence a person's behaviour","A law passed by parliament","A religious ceremony","A type of government"],a:0,
+      en:"Ethics is the set of moral principles and standards that guide behaviour.",
+      om:"Ethics safartuu fi qajeelfama amalaa kan amala namaa qajeelchu dha."},
+    {q:"What is the importance of ethics in society?",o:["It maintains social order","It promotes trust","It makes cooperation possible","All of the above"],a:3,
+      en:"Ethics maintains order, builds trust and makes cooperation and peace possible in society.",
+      om:"Ethics tasgabbii eega, amanamummaa ijaara, tokkummaa fi nagaa hawaasaa dandeessisa."},
+    {q:"Which of the following is NOT correct about professional ethics?",o:["It includes honesty","It includes respect for clients","It includes showing dishonesty at the workplace","It includes confidentiality"],a:2,
+      en:"Professional ethics requires honesty, respect and confidentiality — never dishonesty.",
+      om:"Ethicsiin ogummaa dhugaa dubbachuu, kabajuu fi iccitii eeguu barbaachisa — gonkumaa sobaa miti."},
+    {q:"Which of the following best describes digital ethics?",o:["Laws regulating internet services","Guidelines for software installation","Moral principles that guide responsible use of technology","Rules for using digital devices efficiently"],a:2,
+      en:"Digital ethics is the moral principles that guide responsible and respectful use of technology.",
+      om:"Ethicsiin dijitaalaa qajeelfama amalaa kan teeknoolojii itti gaafatamummaadhaan fayyadamuu qajeelchu dha."},
+    {q:"Which one is a drawback of social media like Facebook?",o:["Decreasing academic performance","Negatively affecting workplace performance","Causing problems in personal relationships","Making isolation among people","All of the above"],a:4,
+      en:"Excessive social media use can lower academic and work performance, damage relationships and cause isolation.",
+      om:"Miidiyaa hawaasummaa garmalee fayyadamuun bu'aa barnootaa fi hojii hir'isuu, hariiroo miidhuu fi kophummaa fida."},
+    {q:"When an individual posts private life on Facebook and someone shares it publicly, this is:",o:["A challenge to personal privacy","Fabrication of fake news","An exercise of freedom of expression","A copyright issue"],a:0,
+      en:"Sharing someone's private information without consent violates personal privacy.",
+      om:"Odeeffannoo dhuunfaa nama tokkoo hayyama malee raabsuun iccitii dhuunfaa diigu."},
+    {q:"Which of the following countries is known for having an unwritten constitution?",o:["South Africa","Brazil","United Kingdom","India"],a:2,
+      en:"The United Kingdom has no single written constitution; it relies on statutes, conventions and court decisions.",
+      om:"Biyyi Yunaayitid Kingidam konstituushinii barreeffamaa tokko hin qabu; seera, aadaa fi murtee mana murtii irratti hundaata."},
+    {q:"In which principle of a constitution does the government govern the people according to their consent?",o:["Separation of powers","Popular sovereignty","Rule of law","Limited government"],a:1,
+      en:"Popular sovereignty means the power of government comes from the consent of the people.",
+      om:"Popular sovereignty jechuun humni mootummaa hayyama ummataa irraa dhufa."},
+    {q:"Which one is INCORRECT about the importance of constitutionalism?",o:["Realising human rights","Promoting misuse of government power","Prevalence of the rule of law","Limiting government power"],a:1,
+      en:"Constitutionalism prevents, not promotes, the misuse of government power.",
+      om:"Constitutionalismiinn itti fayyadama dogoggoraa humna mootummaa dhorkaa, hin guddisu."},
+    {q:"Based on the amendment procedure, constitutions are classified as:",o:["Written / unwritten","Flexible / rigid","Unitary / federal","Democratic / authoritarian"],a:1,
+      en:"Amendment procedure classifies constitutions as flexible (easy to amend) or rigid (difficult to amend).",
+      om:"Adeemsa jijjiirraa irratti hundaa'uun konstituushiniin jijjiiramaa (salphaa) ykn jabaataa (ulfaataa) jedhamee ramadama."},
+    {q:"Among the following ethical values, which one is shown when a person's behaviour matches his or her belief?",o:["Loyalty","Integrity","Respect for others","Promise keeping"],a:1,
+      en:"Integrity means consistency between what a person believes, says and does.",
+      om:"Integrity jechuun amantii, waan jedhu fi wanta hojjetu gidduu walitti dhufeenya jiraachuu dha."}
+  ]
+},
+
+/* ---------------------- ICT (FREE) ---------------------- */
+{
+  id:"ict", name:"ICT", icon:"💻", premium:false,
+  qs:[
+    {q:"A file is created using a computer hardware program.",o:["True","False"],a:1,
+      en:"A file is created by application software (a program), not by hardware.",
+      om:"Faayiliin softweerii aplikeeshinii (prograamii) tiin uumama, haardweeriidhaan miti."},
+    {q:"A network is a connection of two or more devices.",o:["True","False"],a:0,
+      en:"A network connects two or more devices so that they can share data and resources.",
+      om:"Neetwoorkiin meeshaalee lamaa fi isaa ol walitti fida; kunis daataa fi qabeenya waliin qooddachuuf."},
+    {q:"File Explorer is used to manage files and folders in Windows.",o:["True","False"],a:0,
+      en:"File Explorer lets you view, create, copy, move, rename and delete files and folders.",
+      om:"File Explorer faayilii fi foldarii ilaaluu, uumuu, waraabuu, sochoosuu, maqaa jijjiiruu fi haquu dandeessisa."},
+    {q:"Intermediary devices interconnect end devices.",o:["True","False"],a:0,
+      en:"Intermediary devices such as switches and routers connect end devices and direct data traffic.",
+      om:"Meeshaaleen giddu-galeessaa akka switch fi router meeshaalee dhuma walitti fidaa fi daataa qajeelchu."},
+    {q:"The internet is the best example of a LAN.",o:["True","False"],a:1,
+      en:"The internet is the best example of a WAN (wide area network), not a LAN.",
+      om:"Interneettiin fakkeenya gaarii WAN (neetwoorkii bal'aa) ti, LAN miti."},
+    {q:"Which action is used to open a file or a folder?",o:["Double click","Moving","Renaming","Deleting"],a:0,
+      en:"Double-clicking an icon in Windows opens the file or folder.",
+      om:"Windows irratti aykoonii lama tuquun faayilii ykn foldarii bana."},
+    {q:"Which network type connects devices within a single building, such as a hospital?",o:["LAN","WAN","MAN","PAN"],a:0,
+      en:"A LAN (Local Area Network) covers a small area such as one building or one campus.",
+      om:"LAN (Local Area Network) bakka xiqqaa akka gamoo tokkootti haguuga."},
+    {q:"Which network type covers a town or a city?",o:["MAN","PAN","LAN","WAN"],a:0,
+      en:"A MAN (Metropolitan Area Network) covers a city or a town.",
+      om:"MAN (Metropolitan Area Network) magaalaa ykn naannoo magaalaa haguuga."},
+    {q:"Which network type connects devices across countries or continents?",o:["WAN","LAN","PAN","MAN"],a:0,
+      en:"A WAN (Wide Area Network) covers a very large area such as countries and continents.",
+      om:"WAN (Wide Area Network) bakka bal'aa akka biyyaa fi qarqaraa haguuga."},
+    {q:"______ is a collection of identical data stored in a computer system.",o:["File","File Explorer","Folder","All of the above"],a:0,
+      en:"A file is a collection of related data stored under one name in a computer.",
+      om:"Faayiliin daataa walitti hidhata qabu maqaa tokkotti kuufame dha."},
+    {q:"Bluetooth is an example of:",o:["LAN","PAN","WAN","MAN"],a:1,
+      en:"Bluetooth connects personal devices within a few metres, so it is a PAN.",
+      om:"Bluetooth meeshaalee dhuunfaa meetira muraasa keessatti walitti fida, kanaaf PAN dha."},
+    {q:"The term WAN stands for:",o:["Wide Area Access","Wide Area Network","Wide Area Net","Wide Access Network"],a:1,
+      en:"WAN = Wide Area Network.",
+      om:"WAN = Wide Area Network."},
+    {q:"Duplicating a file from one drive to another is called:",o:["Renaming","Moving","Copying","Pasting"],a:2,
+      en:"Copying creates a duplicate of the file while the original stays in its place.",
+      om:"Copying faayilii lammaffaa uuma; kan jalqabaa bakka isaatti hafa."},
+    {q:"______ is the physical or logical arrangement of devices on a network.",o:["Size of the network","Connection medium","Security and access","Network topology"],a:3,
+      en:"Network topology describes how devices are arranged and connected in a network.",
+      om:"Network topology meeshaaleen neetwoorkii keessatti akkamitti akka qindeeffaman ibsa."},
+    {q:"Which one is different from the others?",o:["Star","Ring","Bus","Peer-to-peer"],a:3,
+      en:"Star, ring and bus are network topologies; peer-to-peer is a network model, not a topology.",
+      om:"Star, ring fi bus topolojiiwwan neetwoorkii ti; peer-to-peer moodeela neetwoorkii ti, topolojii miti."},
+    {q:"______ is a computer hardware component used to store and retrieve data, files, programs and the operating system.",o:["File","Drive","File Explorer","Folder"],a:1,
+      en:"A drive (hard disk, flash, SSD) is the storage device that holds data and programs.",
+      om:"Drive (hard disk, flash, SSD) meeshaa kuusaa kan daataa fi prograamii qabatu dha."},
+    {q:"Which of the following is a type of wired communication medium?",o:["Fiber optic","Radio waves","Bluetooth","Wi-Fi"],a:0,
+      en:"Fiber optic cables carry data as light through physical wires; the others are wireless.",
+      om:"Keebiliin fiber optic daataa ifaadhaan geessu; kanneen kaan wayaafarii hin taane (wireless) dha."},
+    {q:"In Windows, you can move a file by using:",o:["Drag and drop","Cut and paste","The 'Move to folder' command","All of the above"],a:3,
+      en:"Dragging, cutting and pasting, or the Move command all move a file.",
+      om:"Harkisuu fi dhiisuu, muraachuu fi maxxansuu, ykn ajaja Move hundi faayilii sochoosu."},
+    {q:"Which of the following contains the commands you use most often, such as Save, Redo and Undo?",o:["Quick Access Toolbar","File tab","Scroll bar","Status bar"],a:0,
+      en:"The Quick Access Toolbar holds frequently used commands such as Save, Undo and Redo.",
+      om:"Quick Access Toolbar ajajawwan yeroo baay'ee fayyadamnu akka Save, Undo fi Redo qabata."},
+    {q:"Which option would you use when saving a document with a new file name?",o:["Save","Save As","Ctrl + S","Ctrl + V"],a:1,
+      en:"Save As lets you give the document a new name or a new location.",
+      om:"Save As dokumentii maqaa haaraa ykn bakka haaraa kennuuf si dandeessisa."},
+    {q:"Which of the following contains the commands New, Open, Save and Save As?",o:["File tab","Quick Access Toolbar","Title bar","Status bar"],a:0,
+      en:"The File tab (Backstage view) contains New, Open, Save, Save As and Print.",
+      om:"File tab (Backstage view) ajajawwan New, Open, Save, Save As fi Print qabata."},
+    {q:"Which of the following shows the contents of the document you are editing?",o:["Ribbon","Status bar","I-beam pointer","Edit window"],a:3,
+      en:"The edit (document) window is the working area where the document content is displayed.",
+      om:"Edit window (dokumentii) bakka hojii kan qabiyyeen dokumentii itti mul'atu dha."},
+    {q:"The orientation of text when a paragraph is aligned evenly along the left and right margins is called:",o:["Indent","Bulleting","Numbering","Justified alignment"],a:3,
+      en:"Justified alignment spreads the text evenly so both margins are straight.",
+      om:"Justified alignment barreeffama walqixa raabsa; kanaan qarqarri lamaanuu qajeelaa ta'a."},
+    {q:"Which of the following activities is formatting a paragraph?",o:["Setting indents","Aligning text","Creating a bulleted list","All of the above"],a:3,
+      en:"Indentation, alignment and bulleted or numbered lists are all paragraph formatting.",
+      om:"Indentation, alignment fi tarreeffama bullet ykn lakkoofsaa hundi foormaatii keeyyataa ti."},
+    {q:"Which of the following is used for organising data into table form?",o:["Microsoft Word","Microsoft Excel","Presentation software","None of the above"],a:1,
+      en:"Microsoft Excel is spreadsheet software used to organise data in rows and columns (tables).",
+      om:"Microsoft Excel softweerii spreadsheet kan daataa tarree fi utubaan qindeessu dha."},
+    {q:"To move the text to the left side of the page, you would use:",o:["Align left","Align center","Align right","Align down"],a:0,
+      en:"Align Left pushes the text to the left margin.",
+      om:"Align Left barreeffama gara qarqara bitaatti oofa."},
+    {q:"______ refers to the act of using a computer to create, edit, save and print documents.",o:["Spreadsheet","Word processing","Presentation software","Application software"],a:1,
+      en:"Word processing is the creation and editing of text documents using a computer.",
+      om:"Word processing jechuun kompiiteraan dokumentii barreeffamaa uumuu fi gulaaluu dha."},
+    {q:"If you want to indent multiple lines of a text or all lines of a paragraph, you can use the:",o:["Tab key method","Ruler method","Indent command method","Paragraph dialogue box method"],a:3,
+      en:"The Paragraph dialogue box lets you set precise indentation for many lines or a whole paragraph at once.",
+      om:"Paragraph dialogue box indentation sirrii tarree baay'ee ykn keeyyata guutuu tokkoon tokkoon qindeessuuf si dandeessisa."},
+    {q:"______ is how far you want to move the paragraph away from the left or the right margin.",o:["Indentation","Paragraph dialogue box","Text alignment","Line spacing"],a:0,
+      en:"Indentation sets the distance between the paragraph and the left or right margin.",
+      om:"Indentation fageenya keeyyataa fi qarqara bitaa ykn mirgaa gidduu jiru murteessa."}
+  ]
+}
+];
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+const esc = s => String(s)
+  .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+const state = { unlocked:new Set(), current:null, answers:{}, submitted:false, pending:null };
+
+function isUnlocked(sub){
+  try{ return sessionStorage.getItem("hta_"+sub.id) === "1"; }catch(e){ return state.unlocked.has(sub.id); }
+}
+function markUnlocked(sub){
+  state.unlocked.add(sub.id);
+  try{ sessionStorage.setItem("hta_"+sub.id,"1"); }catch(e){}
+}
+
+/* =========================================================
+   BUILD SUBJECT CARDS
+   ========================================================= */
+function buildCards(){
+  const freeGrid = document.getElementById("freeGrid");
+  const premGrid = document.getElementById("premiumGrid");
+
+  DB.forEach(sub=>{
+    const card = document.createElement("button");
+    card.className = "subject-card";
+    card.type = "button";
+    card.onclick = ()=>openSubject(sub);
+
+    if(sub.premium){
+      const open = isUnlocked(sub);
+      card.innerHTML =
+        '<div class="card-top"><div class="icon">'+sub.icon+'</div>'+
+        '<span class="badge premium">'+(open?'UNLOCKED':'PREMIUM')+'</span></div>'+
+        '<h4>'+esc(sub.name)+'</h4>'+
+        '<div class="qcount">'+sub.qs.length+' questions</div>'+
+        '<div class="lockline">'+(open?'✅ Ready to start':'🔒 Exam code required')+'</div>'+
+        '<div class="card-cta">'+(open?'Start Exam →':'Unlock &amp; Start →')+'</div>';
+      premGrid.appendChild(card);
+    } else {
+      card.innerHTML =
+        '<div class="card-top"><div class="icon">'+sub.icon+'</div>'+
+        '<span class="badge free">FREE</span></div>'+
+        '<h4>'+esc(sub.name)+'</h4>'+
+        '<div class="qcount">'+sub.qs.length+' questions</div>'+
+        '<div class="card-cta">Start Exam →</div>';
+      freeGrid.appendChild(card);
+    }
+  });
+}
+
+/* =========================================================
+   OPEN SUBJECT
+   ========================================================= */
+function openSubject(sub){
+  if(!sub.premium){ startExam(sub); return; }
+
+  // Payment section becomes visible ONLY after a premium card is tapped
+  document.getElementById("paymentSection").classList.remove("hidden");
+
+  if(isUnlocked(sub)){ startExam(sub); return; }
+
+  state.pending = sub;
+  document.getElementById("codeTitle").textContent = sub.name + " — Premium Exam";
+  document.getElementById("codeInput").value = "";
+  document.getElementById("codeErr").textContent = "";
+  document.getElementById("codeModal").classList.remove("hidden");
+  setTimeout(()=>document.getElementById("codeInput").focus(),120);
+}
+
+function closeModal(){
+  document.getElementById("codeModal").classList.add("hidden");
+  state.pending = null;
+}
+
+function verifyCode(){
+  const sub = state.pending;
+  if(!sub) return;
+  const val = document.getElementById("codeInput").value.trim();
+  const err = document.getElementById("codeErr");
+
+  if(val === sub.code){
+    markUnlocked(sub);
+    closeModal();
+    buildCardsRefresh();
+    startExam(sub);
+  } else {
+    err.textContent = "Incorrect code. Please check and try again (or contact @KeyR025).";
+  }
+}
+
+function buildCardsRefresh(){
+  document.getElementById("freeGrid").innerHTML = "";
+  document.getElementById("premiumGrid").innerHTML = "";
+  buildCards();
+}
+
+/* =========================================================
+   EXAM
+   ========================================================= */
+function startExam(sub){
+  state.current = sub;
+  state.answers = {};
+  state.submitted = false;
+
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("examView").classList.remove("hidden");
+  document.getElementById("examBarTitle").textContent = sub.name + " Exam";
+  document.getElementById("examBarMeta").textContent = sub.qs.length + " questions · Grade 9";
+  document.getElementById("resultBox").classList.add("hidden");
+  window.scrollTo({top:0,behavior:"instant"});
+
+  let html = '<div class="exam-head"><h2>'+esc(sub.name)+'</h2>'+
+    '<p>'+sub.qs.length+' questions · Choose the best answer for each question.</p></div>';
+
+  sub.qs.forEach((item,i)=>{
+    html += '<div class="q-card" id="qcard-'+i+'">'+
+      '<div class="q-num">Q'+(i+1)+'</div>'+
+      '<div class="q-text">'+esc(item.q)+'</div><div class="opts">';
+    item.o.forEach((opt,j)=>{
+      html += '<label class="opt" id="opt-'+i+'-'+j+'">'+
+        '<input type="radio" name="q'+i+'" value="'+j+'" onchange="pick('+i+','+j+')">'+
+        '<span>'+esc(opt)+'</span></label>';
+    });
+    html += '</div><div class="explain hidden" id="exp-'+i+'"></div></div>';
+  });
+
+  html += '<button class="btn primary big" id="submitBtn" onclick="submitExam()">Submit Exam</button>';
+
+  document.getElementById("examBody").innerHTML = html;
+}
+
+function pick(i,j){ state.answers[i] = j; }
+
+function submitExam(){
+  if(state.submitted) return;
+  state.submitted = true;
+
+  const sub = state.current;
+  let correct = 0;
+
+  sub.qs.forEach((item,i)=>{
+    const chosen = state.answers[i];
+    const ok = (chosen === item.a);
+    if(ok) correct++;
+
+    const card = document.getElementById("qcard-"+i);
+    card.classList.add(ok ? "ok" : "bad");
+
+    item.o.forEach((_,j)=>{
+      const lab = document.getElementById("opt-"+i+"-"+j);
+      lab.classList.add("locked");
+      const inp = lab.querySelector("input");
+      if(inp) inp.disabled = true;
+      if(j === item.a) lab.classList.add("is-correct");
+      if(chosen === j && !ok) lab.classList.add("is-wrong");
+    });
+
+    const exp = document.getElementById("exp-"+i);
+    exp.classList.remove("hidden");
+    exp.innerHTML =
+      '<div class="exp-line"><b>✅ Correct answer:</b> '+esc(item.o[item.a])+'</div>'+
+      '<div class="exp-line"><b>🇬🇧 English:</b> '+esc(item.en)+'</div>'+
+      '<div class="exp-line"><b>🌍 Afaan Oromoo:</b> '+esc(item.om)+'</div>'+
+      (chosen === undefined ? '<div class="exp-warn">⚠️ You did not answer this question.</div>' : '');
+  });
+
+  const total = sub.qs.length;
+  const pct = Math.round((correct/total)*100);
+  const wrong = total - correct;
+
+  const box = document.getElementById("resultBox");
+  box.classList.remove("hidden");
+  box.innerHTML =
+    '<div class="result">'+
+      '<div class="pct">'+pct+'%</div>'+
+      '<div class="sub">'+esc(sub.name)+' · Result</div>'+
+      '<div class="result-grid">'+
+        '<div class="rbox"><div class="v">'+correct+'/'+total+'</div><div class="l">Score</div></div>'+
+        '<div class="rbox"><div class="v">'+pct+'%</div><div class="l">Percentage</div></div>'+
+        '<div class="rbox"><div class="v">'+wrong+'</div><div class="l">Wrong</div></div>'+
+      '</div>'+
+    '</div>';
+
+  const btn = document.getElementById("submitBtn");
+  if(btn){ btn.textContent = "Exam Submitted ✓"; btn.disabled = true; btn.style.opacity = ".65"; btn.style.cursor = "default"; }
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function goHome(){
+  document.getElementById("examView").classList.add("hidden");
+  document.getElementById("home").classList.remove("hidden");
+  document.getElementById("examBody").innerHTML = "";
+  document.getElementById("resultBox").classList.add("hidden");
+  state.current = null;
+  state.submitted = false;
+  window.scrollTo({top:0,behavior:"instant"});
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+document.getElementById("yr").textContent = new Date().getFullYear();
+buildCards();
+
+document.getElementById("codeInput").addEventListener("keydown", function(e){
+  if(e.key === "Enter") verifyCode();
+});
+</script>
+</body>
+</html>
